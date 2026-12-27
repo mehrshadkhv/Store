@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:mehrshad/ShoppingBasketData.dart';
-import 'package:mehrshad/ShoppingBasketItem.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mehrshad/data/shopping_basket_data.dart';
+import 'package:mehrshad/widgets/shopping_basket_item.dart';
 
 class ShoppingBasket extends StatefulWidget {
   const ShoppingBasket({Key? key}) : super(key: key);
@@ -14,11 +14,9 @@ class _ShoppingBasketState extends State<ShoppingBasket> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("سبد خرید",
-          style: TextStyle(
-              color: Colors.black45,
-              fontFamily: "Vazir"
-          ),
+        title: const Text(
+          "سبد خرید",
+          style: const TextStyle(color: Colors.black45, fontFamily: "Vazir"),
         ),
         centerTitle: true,
         backgroundColor: Colors.white,
@@ -27,22 +25,24 @@ class _ShoppingBasketState extends State<ShoppingBasket> {
       body: basketUI(),
     );
   }
+
   Widget basketUI() {
     return Stack(
       children: <Widget>[
         Padding(
-          padding: EdgeInsets.only(bottom: 85),
+          padding: const EdgeInsets.only(bottom: 85),
           child: ListView.builder(
             itemCount: ShoppingBasketData.getInstance()!.basketItems.length,
-            itemBuilder: (context, postion) {
+            itemBuilder: (context, position) {
               return GestureDetector(
                 child: Padding(
-                    padding: const EdgeInsets.only(left: 10, right: 10, top: 10),
-                    child: ShoppingBasketItem(
-                      ShoppingBasketData.getInstance()!.basketItems[postion],
-                      removeItem, postion,
-                        ),
+                  padding: const EdgeInsets.only(left: 10, right: 10, top: 10),
+                  child: ShoppingBasketItem(
+                    ShoppingBasketData.getInstance()!.basketItems[position],
+                    removeItem,
+                    position,
                   ),
+                ),
               );
             },
           ),
@@ -53,10 +53,10 @@ class _ShoppingBasketState extends State<ShoppingBasket> {
             color: Colors.red,
             child: InkWell(
               onTap: () {},
-              child: Container(
+              child: SizedBox(
                 width: MediaQuery.of(context).size.width,
                 height: 85,
-                child: Center(
+                child: const Center(
                   child: Text(
                     "پرداخت",
                     style: TextStyle(
@@ -70,8 +70,9 @@ class _ShoppingBasketState extends State<ShoppingBasket> {
       ],
     );
   }
-  void removeItem(int index){
-    setState((){
+
+  void removeItem(int index) {
+    setState(() {
       ShoppingBasketData.getInstance()!.basketItems.removeAt(index);
     });
   }

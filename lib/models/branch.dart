@@ -1,10 +1,10 @@
-class Branch{
-  String _name;
-  int _id;
-  String _tell;
-  double _lat;
-  double _lng;
-  String _manager;
+class Branch {
+  final String _name;
+  final int _id;
+  final String _tell;
+  final double _lat;
+  final double _lng;
+  final String _manager;
 
   Branch(this._name, this._id, this._tell, this._lat, this._lng, this._manager);
 
